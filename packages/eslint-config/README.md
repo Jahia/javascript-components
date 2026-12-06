@@ -55,6 +55,22 @@ Additionally you may want to add a file `.eslintignore` as a sibling of your `pa
 
 Also depending on your need your can override some rules in the `.eslintrc.json` file by redefining them.
 
+## Rules for the strings and the Cypress selectors
+
+The configuration turns on two rules beyond the `xo` presets:
+
+- `i18next/no-literal-string` fails on a literal string that the user sees in a component. It checks JSX text and the visible attributes `alt`, `aria-description`, `aria-label`, `aria-placeholder`, `aria-roledescription`, `aria-valuetext`, `label`, `placeholder` and `title`. It skips test files, stories and Cypress files.
+- `cypress/require-data-selectors` fails on a `cy.get()` call in a file under a `cypress` folder or named `*.cy.*`, when its selector does not start with `[data-` or `@`. The rule reads only a literal selector, so it also fails on a selector held in a variable.
+
+A string that is not translated, such as a query keyword, disables the rule on the line of its element. The rule reports JSX text on the line where the text starts, so the element and its text share one line:
+
+```jsx
+<div>
+    {/* eslint-disable-next-line i18next/no-literal-string */}
+    <Typography>SELECT * FROM</Typography>
+</div>
+```
+
 **Many IDE support eslint configuration, do not forget to activate the option**
 
 ## Usage

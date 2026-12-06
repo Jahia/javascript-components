@@ -2166,6 +2166,8 @@ __metadata:
     eslint: "npm:^8.39.0"
     eslint-config-xo: "npm:^0.27.2"
     eslint-config-xo-react: "npm:^0.20.0"
+    eslint-plugin-cypress: "npm:^2.15.2 || ^3.6.0"
+    eslint-plugin-i18next: "npm:^6.1.5"
     eslint-plugin-import: "npm:^2.25.2"
     eslint-plugin-jest: "npm:^27.2.1"
     eslint-plugin-n: "npm:^15.0.0 || ^16.0.0 "
@@ -2174,6 +2176,8 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^4.6.0"
   peerDependencies:
     eslint: ">= 5.15.1"
+    eslint-plugin-cypress: ">=2.15.0"
+    eslint-plugin-i18next: ">=6.1.0"
     eslint-plugin-import: ">=2.25.2"
     eslint-plugin-jest: ">=27.2.1"
     eslint-plugin-n: ">=15.0.0"
@@ -9637,6 +9641,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"eslint-plugin-cypress@npm:^2.15.2 || ^3.6.0":
+  version: 3.6.0
+  resolution: "eslint-plugin-cypress@npm:3.6.0"
+  dependencies:
+    globals: "npm:^13.20.0"
+  peerDependencies:
+    eslint: ">=7"
+  checksum: 10c0/8e04baccbfdd6e255aa51ec5ecca29638387ec14833b33398009015bd220d5742c6cc3fea888f957832b00afd21dff1ef5d76ed5b3b69117e48acd45db8f8f1e
+  languageName: node
+  linkType: hard
+
 "eslint-plugin-es-x@npm:^7.5.0":
   version: 7.8.0
   resolution: "eslint-plugin-es-x@npm:7.8.0"
@@ -9647,6 +9662,15 @@ __metadata:
   peerDependencies:
     eslint: ">=8"
   checksum: 10c0/002fda8c029bc5da41e24e7ac11654062831d675fc4f5f20d0de460e24bf1e05cd559000678ef3e46c48641190f4fc07ae3d57aa5e8b085ef5f67e5f63742614
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-i18next@npm:^6.1.5":
+  version: 6.1.5
+  resolution: "eslint-plugin-i18next@npm:6.1.5"
+  dependencies:
+    requireindex: "npm:~1.1.0"
+  checksum: 10c0/500cb271999e49c630015bcfa7cc635c860a1385b71731f90ca77d37eae4f15c80bd1bb50b6d8b67a468b239fbe6fe73b5346aebdf457100b553b98618a817be
   languageName: node
   linkType: hard
 
@@ -11016,7 +11040,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:^13.19.0, globals@npm:^13.24.0":
+"globals@npm:^13.19.0, globals@npm:^13.20.0, globals@npm:^13.24.0":
   version: 13.24.0
   resolution: "globals@npm:13.24.0"
   dependencies:
@@ -17702,6 +17726,13 @@ __metadata:
   version: 2.0.1
   resolution: "require-package-name@npm:2.0.1"
   checksum: 10c0/2da87caecdd2157489deaf8add246696dc9cbcebd89ef49b062ad1183594b979f96f8194d4b0f5447a92ad72d39b9fae2df38ec5b9ecef9c7c0157af38eeecbc
+  languageName: node
+  linkType: hard
+
+"requireindex@npm:~1.1.0":
+  version: 1.1.0
+  resolution: "requireindex@npm:1.1.0"
+  checksum: 10c0/4d57e7c6d160c4d043a233a6a95a22c792ada72ff378c5ebd415be505b328f3c719f9188dd100f8fcaa8af513a85f39eee0a5047838d715e22e79544a3b7d002
   languageName: node
   linkType: hard
 

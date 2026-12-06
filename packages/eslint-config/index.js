@@ -20,7 +20,8 @@ module.exports = {
         contextJsParameters: false
     },
     plugins: [
-        'jest'
+        'jest',
+        'i18next'
     ],
     rules: {
         // ESLint base rules
@@ -64,6 +65,61 @@ module.exports = {
         ],
 
         // "prop-types" is deprecated in favor of TypeScript, stop enforcing it
-        'react/prop-types': 'off'
-    }
+        'react/prop-types': 'off',
+
+        // A string that the user sees goes through i18n: JSX text and the visible attributes below
+        'i18next/no-literal-string': ['error', {
+            mode: 'jsx-only',
+            'jsx-attributes': {
+                include: [
+                    'alt',
+                    'aria-description',
+                    'aria-label',
+                    'aria-placeholder',
+                    'aria-roledescription',
+                    'aria-valuetext',
+                    'label',
+                    'placeholder',
+                    'title'
+                ]
+            },
+            // The defaults of the plugin, and the calls whose argument is a key or a format, such as cell.render('Cell')
+            callees: {
+                exclude: [
+                    'i18n(ext)?',
+                    't',
+                    'require',
+                    'addEventListener',
+                    'removeEventListener',
+                    'postMessage',
+                    'getElementById',
+                    'dispatch',
+                    'commit',
+                    'includes',
+                    'indexOf',
+                    'endsWith',
+                    'startsWith',
+                    'console\\..+',
+                    'format',
+                    'render'
+                ]
+            }
+        }]
+    },
+    // Each pattern ends with "*", so that ESLint lints no file that it did not lint before
+    overrides: [
+        {
+            files: ['**/*.test.*', '**/*.spec.*', '**/__tests__/**/*', '**/*.stories.*', '**/*.story.*', '**/cypress/**/*', '**/*.cy.*'],
+            rules: {
+                'i18next/no-literal-string': 'off'
+            }
+        },
+        {
+            files: ['**/cypress/**/*', '**/*.cy.*'],
+            plugins: ['cypress'],
+            rules: {
+                'cypress/require-data-selectors': 'error'
+            }
+        }
+    ]
 };
