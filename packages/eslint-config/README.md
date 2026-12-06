@@ -24,6 +24,8 @@ or using `npm` with the following one:
 
 ```npm i -D @jahia/eslint-config ```
 
+ESLint loads every plugin that the configuration names, `eslint-plugin-i18next` and `eslint-plugin-cypress` included. A project that lists its ESLint plugins in its `devDependencies` adds `eslint-plugin-i18next` 6 and `eslint-plugin-cypress` 2 or 3. `eslint-plugin-i18next` needs Node.js 18.10 or later.
+
 
 ## Configure
 
