@@ -70,31 +70,17 @@ module.exports = {
         // A string that the user sees goes through i18n; the README states what the plugin skips
         'i18next/no-literal-string': ['error', {
             mode: 'jsx-only',
-            // The plugin skips all the JSX inside an attribute outside this list, so it names the attributes that carry JSX
             'jsx-attributes': {
                 include: [
-                    'actions',
                     'alt',
                     'aria-description',
                     'aria-label',
                     'aria-placeholder',
                     'aria-roledescription',
                     'aria-valuetext',
-                    'body',
-                    'children',
-                    'content',
-                    'description',
-                    'fallback',
-                    'footer',
-                    'header',
-                    'helper',
                     'label',
-                    'mainActions',
-                    'message',
                     'placeholder',
-                    'subtitle',
-                    'title',
-                    'tooltip'
+                    'title'
                 ]
             },
             // The defaults of the plugin, and the calls whose argument is a key or a format, such as cell.render('Cell')
