@@ -59,7 +59,15 @@ Also depending on your need your can override some rules in the `.eslintrc.json`
 
 The configuration turns on two rules beyond the `xo` presets:
 
-- `i18next/no-literal-string` fails on a literal string that the user sees in a component. It checks JSX text and the visible attributes `alt`, `aria-description`, `aria-label`, `aria-placeholder`, `aria-roledescription`, `aria-valuetext`, `label`, `placeholder` and `title`. It skips test files, stories and Cypress files.
+- `i18next/no-literal-string` fails on a literal string that the user sees in a component. It skips test files, stories and Cypress files. In a component, it checks:
+  - JSX text, such as `<h1>Hello</h1>`;
+  - a string literal in a JSX expression, such as `{isOpen ? 'Close' : 'Open'}`, unless it is the argument of a call that the configuration exempts, such as `t('key')`, `cell.render('Cell')` or `date.format('LL')`;
+  - the attributes `alt`, `aria-description`, `aria-label`, `aria-placeholder`, `aria-roledescription`, `aria-valuetext`, `label`, `placeholder` and `title` of a component, such as `<Button label="Save"/>`.
+
+  The rule has three gaps, which come from `eslint-plugin-i18next`:
+  - On a native HTML tag, it checks only `alt`, `aria-label`, `placeholder` and `title`. On `<a>` and on an SVG tag, it checks no attribute.
+  - It skips all the JSX passed in another attribute, so `<Dialog actions={<Button>Cancel</Button>}/>` passes.
+  - It skips all the JSX passed to an exempt call, so `root.render(<h1>Hello</h1>)` passes.
 - `cypress/require-data-selectors` fails on a `cy.get()` call in a file under a `cypress` folder or named `*.cy.*`, when its selector does not start with `[data-` or `@`. The rule reads only a literal selector, so it also fails on a selector held in a variable.
 
 A string that is not translated, such as a query keyword, disables the rule on the line of its element. The rule reports JSX text on the line where the text starts, so the element and its text share one line:

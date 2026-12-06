@@ -35,9 +35,37 @@ describe('i18next/no-literal-string', () => {
         expect(await lint(code, 'src/Title.jsx')).toContain('i18next/no-literal-string');
     });
 
-    it('fails on a literal string in a visible attribute', async () => {
-        const code = 'export const Save = () => <Button label="Save"/>;\n';
+    const visibleAttributes = ['alt', 'aria-description', 'aria-label', 'aria-placeholder', 'aria-roledescription', 'aria-valuetext', 'label', 'placeholder', 'title'];
+    const nativeAttributes = ['alt', 'aria-label', 'placeholder', 'title'];
+
+    it.each(visibleAttributes)('fails on a literal string in the attribute %s of a component', async attribute => {
+        const code = `export const Save = () => <Button ${attribute}="Save"/>;\n`;
         expect(await lint(code, 'src/Save.jsx')).toContain('i18next/no-literal-string');
+    });
+
+    it.each(visibleAttributes)('fails on the attribute %s of a native tag only when the plugin checks it', async attribute => {
+        const code = `export const Save = () => <div ${attribute}="Save"/>;\n`;
+        const rules = await lint(code, 'src/Save.jsx');
+        if (nativeAttributes.includes(attribute)) {
+            expect(rules).toContain('i18next/no-literal-string');
+        } else {
+            expect(rules).not.toContain('i18next/no-literal-string');
+        }
+    });
+
+    it('passes on any attribute of a link, which the plugin lists as an SVG tag', async () => {
+        const code = 'export const Download = () => <a title="Download" href="/file">{null}</a>;\n';
+        expect(await lint(code, 'src/Download.jsx')).not.toContain('i18next/no-literal-string');
+    });
+
+    it('fails on a literal string in a JSX expression', async () => {
+        const code = 'export const Toggle = ({isOpen}) => <span>{isOpen ? \'Close\' : \'Open\'}</span>;\n';
+        expect(await lint(code, 'src/Toggle.jsx')).toContain('i18next/no-literal-string');
+    });
+
+    it('passes on JSX passed in an attribute that is not listed, a gap of the plugin', async () => {
+        const code = 'export const Confirm = () => <Dialog actions={<Button>Cancel</Button>}/>;\n';
+        expect(await lint(code, 'src/Confirm.jsx')).not.toContain('i18next/no-literal-string');
     });
 
     it('passes on a translated string and on a non-visible attribute', async () => {

@@ -67,7 +67,7 @@ module.exports = {
         // "prop-types" is deprecated in favor of TypeScript, stop enforcing it
         'react/prop-types': 'off',
 
-        // A string that the user sees goes through i18n: JSX text and the visible attributes below
+        // A string that the user sees goes through i18n; the README states what the plugin skips
         'i18next/no-literal-string': ['error', {
             mode: 'jsx-only',
             'jsx-attributes': {
