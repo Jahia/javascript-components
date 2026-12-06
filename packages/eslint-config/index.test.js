@@ -63,8 +63,13 @@ describe('i18next/no-literal-string', () => {
         expect(await lint(code, 'src/Toggle.jsx')).toContain('i18next/no-literal-string');
     });
 
+    it.each(['actions', 'body', 'children', 'content', 'description', 'fallback', 'footer', 'header', 'helper', 'mainActions', 'message', 'subtitle', 'tooltip'])('fails on a literal string in JSX passed in the attribute %s', async attribute => {
+        const code = `export const Confirm = () => <Dialog ${attribute}={<Button>Cancel</Button>}/>;\n`;
+        expect(await lint(code, 'src/Confirm.jsx')).toContain('i18next/no-literal-string');
+    });
+
     it('passes on JSX passed in an attribute that is not listed, a gap of the plugin', async () => {
-        const code = 'export const Confirm = () => <Dialog actions={<Button>Cancel</Button>}/>;\n';
+        const code = 'export const Confirm = () => <Dialog toolbarLeft={<Button>Cancel</Button>}/>;\n';
         expect(await lint(code, 'src/Confirm.jsx')).not.toContain('i18next/no-literal-string');
     });
 
